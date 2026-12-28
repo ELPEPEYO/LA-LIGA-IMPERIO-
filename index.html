@@ -1,124 +1,232 @@
-```html
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Liga Imperio</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#101014;color:white;font-family:Arial,sans-serif}
-header{background:#e9002d;padding:27px 5%;display:flex;align-items:center}
-.logo{font-size:29px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#17171b}
-nav{background:#19191e;display:flex;justify-content:center;position:sticky;top:0;z-index:5}
-nav button{background:none;color:#aaa;border:0;padding:20px 23px;font-size:14px;font-weight:bold;cursor:pointer}
-nav button.active{color:white;border-bottom:3px solid #e9002d}
-main{max-width:1150px;margin:35px auto;padding:0 20px}
-.section{display:none}
-.section.active{display:block}
-.section-title{font-size:27px;border-left:5px solid #e9002d;padding-left:15px;margin-bottom:25px}
-.sub{color:#999;font-size:13px;margin-bottom:20px}
-.table-wrap{overflow-x:auto;background:#19191e;border:1px solid #303038}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th{background:#e9002d;padding:16px 12px;font-size:13px}
-td{padding:17px 12px;text-align:center;border-bottom:1px solid #303038;font-size:14px}
-tr:hover td{background:#25252c}
-.team{text-align:left;font-weight:bold;white-space:nowrap}
-.position{color:#aaa}
-.points{font-weight:900}
-.team-logo{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#e9002d;margin-right:9px;font-size:10px;border:2px solid white}
-.match{background:#1c1c22;border:1px solid #303038;border-radius:9px;margin-bottom:13px;padding:17px}
-.match-date{color:#999;font-size:12px;margin-bottom:15px}
-.match-content{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.club{display:flex;align-items:center;gap:9px;font-weight:bold;flex:1}
-.club:last-child{justify-content:flex-end}
-.score{background:#101014;border:1px solid #333;padding:10px 15px;border-radius:6px;font-size:19px;font-weight:900;white-space:nowrap}
-.round{background:#1c1c22;border:1px solid #333;border-radius:8px;padding:15px;margin-bottom:20px}
-.round h3{color:#e9002d;margin-bottom:15px}
-footer{text-align:center;color:#777;padding:50px 15px;margin-top:50px;border-top:1px solid #292930;font-size:13px}
-@media(max-width:600px){
-header{padding:22px 17px}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{background:#080808;border-bottom:3px solid #e32636;padding:18px;text-align:center}
+.logo{font-size:27px;font-weight:900;letter-spacing:2px}
+.logo span{color:#e32636}
+.subtitle{color:#aaa;font-size:11px;margin-top:5px}
+nav{display:flex;overflow-x:auto;background:#191919;border-bottom:1px solid #333}
+nav button{background:none;border:0;color:#aaa;padding:16px 19px;font-weight:bold;white-space:nowrap;cursor:pointer}
+nav button.active{color:white;border-bottom:3px solid #e32636}
+main{max-width:950px;margin:auto;padding:18px}
+section{display:none}
+section.active{display:block}
+h2{font-size:22px;border-left:4px solid #e32636;padding-left:12px}
+.card{background:#1b1b1b;border:1px solid #303030;border-radius:9px;padding:15px;margin:12px 0}
+.hero{background:linear-gradient(120deg,#28090d,#171717);padding:28px 18px;border-radius:10px;text-align:center}
+.hero h1{font-size:29px;margin:5px}
+.hero p{color:#bbb}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{background:#292929;color:#e32636}
+td,th{padding:12px 7px;text-align:center;border-bottom:1px solid #333}
+td:nth-child(2){text-align:left;font-weight:bold}
+tr:nth-child(even){background:#202020}
+input{background:#111;color:white;border:1px solid #444;border-radius:5px;padding:8px;width:55px;text-align:center}
+.team-input{width:145px;text-align:left}
+.match{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#202020;margin:10px 0;padding:14px;border-radius:8px}
+.match .team{flex:1;font-weight:bold;font-size:13px}
+.match .team:last-child{text-align:right}
+.score{display:flex;align-items:center;gap:5px}
+.btn{background:#e32636;color:white;border:0;padding:10px 15px;border-radius:5px;font-weight:bold;cursor:pointer}
+.muted{color:#999;font-size:12px}
+footer{text-align:center;padding:25px;color:#777;font-size:12px}
+@media(max-width:500px){
+main{padding:12px}
 .logo{font-size:23px}
-nav button{padding:17px 13px;font-size:12px}
-main{margin-top:28px;padding:0 14px}
-.section-title{font-size:23px}
-.club{font-size:12px}
-.team-logo{width:25px;height:25px}
+td,th{padding:10px 4px;font-size:11px}
+.match{padding:10px}
+.match .team{font-size:11px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">⚽ LA LIGA <span>IMPERIO</span></div>
+<div class="logo">LA LIGA <span>IMPERIO</span></div>
+<div class="subtitle">COMPETICIÓN OFICIAL • FÚTBOL ROBLOX</div>
 </header>
 
 <nav>
-<button class="active" onclick="show('posiciones',this)">POSICIONES</button>
-<button onclick="show('jornadas',this)">JORNADAS</button>
-<button onclick="show('resultados',this)">RESULTADOS</button>
+<button class="active" onclick="showPage('inicio',this)">INICIO</button>
+<button onclick="showPage('posiciones',this)">POSICIONES</button>
+<button onclick="showPage('resultados',this)">RESULTADOS</button>
+<button onclick="showPage('jornadas',this)">JORNADAS</button>
+<button onclick="showPage('equipos',this)">EQUIPOS</button>
 </nav>
 
 <main>
-<section id="posiciones" class="section active">
-<h1 class="section-title">Clasificación</h1>
-<p class="sub">LA LIGA IMPERIO · Temporada 2026/2027</p>
-<div class="table-wrap">
-<table>
-<thead>
-<tr>
-<th>#</th><th style="text-align:left">CLUB</th>
-<th>PJ</th><th>PG</th><th>PE</th><th>PP</th>
-<th>GF</th><th>GC</th><th>DG</th><th>PTS</th>
-</tr>
-</thead>
-<tbody id="standings"></tbody>
-</table>
+
+<section id="inicio" class="active">
+<div class="hero">
+<h1>LA LIGA <span style="color:#e32636">IMPERIO</span></h1>
+<p>Bienvenidos a la competición.</p>
 </div>
+<h2>Últimos resultados</h2>
+<div id="homeResults"></div>
+<h2>Clasificación</h2>
+<div id="homeTable"></div>
 </section>
 
-<section id="jornadas" class="section">
-<h1 class="section-title">Jornadas</h1>
-<p class="sub">Calendario oficial · La Liga Imperio</p>
+<section id="posiciones">
+<h2>Tabla de posiciones</h2>
+<p class="muted">Se actualiza automáticamente al guardar resultados.</p>
+<div id="standings"></div>
+</section>
+
+<section id="resultados">
+<h2>Resultados</h2>
+<p class="muted">Modificá los marcadores y presioná GUARDAR.</p>
+<div id="results"></div>
+</section>
+
+<section id="jornadas">
+<h2>Jornadas</h2>
 <div id="fixtures"></div>
 </section>
 
-<section id="resultados" class="section">
-<h1 class="section-title">Resultados</h1>
-<p class="sub">Resultados de La Liga Imperio</p>
-<div id="results"></div>
+<section id="equipos">
+<h2>Equipos participantes</h2>
+<p class="muted">Podés cambiar los nombres de los equipos.</p>
+<div id="teams"></div>
 </section>
+
 </main>
 
-<footer>
-LA LIGA IMPERIO © 2026<br><br>
-COMPETICIÓN OFICIAL DE ROBLOX
-</footer>
+<footer>LA LIGA IMPERIO © 2026</footer>
 
 <script>
-const teams=[
-{name:"Equipo 1",short:"E1"},
-{name:"Equipo 2",short:"E2"},
-{name:"Equipo 3",short:"E3"},
-{name:"Equipo 4",short:"E4"}
+const defaultTeams=[
+"Equipo 1","Equipo 2","Equipo 3","Equipo 4",
+"Equipo 5","Equipo 6","Equipo 7","Equipo 8"
 ];
 
-const matches=[
-{round:1,date:"Por confirmar",home:0,away:1,score:null},
-{round:1,date:"Por confirmar",home:2,away:3,score:null},
-{round:2,date:"Por confirmar",home:1,away:2,score:null},
-{round:2,date:"Por confirmar",home:3,away:0,score:null},
-{round:3,date:"Por confirmar",home:0,away:2,score:null},
-{round:3,date:"Por confirmar",home:1,away:3,score:null}
+let teams=JSON.parse(localStorage.getItem("imperioTeams"))||defaultTeams;
+
+let matches=JSON.parse(localStorage.getItem("imperioMatches"))||[
+{round:1,a:0,b:1,sa:2,sb:1},
+{round:1,a:2,b:3,sa:1,sb:1},
+{round:1,a:4,b:5,sa:null,sb:null},
+{round:1,a:6,b:7,sa:null,sb:null},
+{round:2,a:0,b:2,sa:null,sb:null},
+{round:2,a:1,b:3,sa:null,sb:null},
+{round:2,a:4,b:6,sa:null,sb:null},
+{round:2,a:5,b:7,sa:null,sb:null}
 ];
 
-function calculate(){
-const stats=teams.map((t,i)=>({...t,id:i,pj:0,pg:0,pe:0,pp:0,gf:0,gc:0,pts:0}));
+function save(){
+localStorage.setItem("imperioTeams",JSON.stringify(teams));
+localStorage.setItem("imperioMatches",JSON.stringify(matches));
+}
+
+function showPage(id,btn){
+document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+render();
+}
+
+function getStandings(){
+let data=teams.map((name,i)=>({
+name,i,pts:0,pj:0,g:0,e:0,p:0,gf:0,gc:0
+}));
 matches.forEach(m=>{
-if(!m.score)return;
-const a=stats[m.home],b=stats[m.away];
-const x=m.score[0],y=m.score[1];
+if(m.sa===null||m.sb===null)return;
+let a=data[m.a],b=data[m.b];
 a.pj++;b.pj++;
-a.gf+=x;a.gc+=y;b.gf+=y;b.gc+=x;
-if(x>y){a.pg++;a.pts+=3
+a.gf+=m.sa;a.gc+=m.sb;
+b.gf+=m.sb;b.gc+=m.sa;
+if(m.sa>m.sb){a.g++;a.pts+=3;b.p++}
+else if(m.sa<m.sb){b.g++;b.pts+=3;a.p++}
+else{a.e++;b.e++;a.pts++;b.pts++}
+});
+data.sort((a,b)=>b.pts-a.pts||
+(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf);
+return data;
+}
+
+function tableHTML(){
+let data=getStandings();
+return `<div style="overflow-x:auto"><table>
+<tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>PTS</th></tr>
+${data.map((t,i)=>`<tr>
+<td>${i+1}</td><td>${t.name}</td>
+<td>${t.pj}</td><td>${t.g}</td><td>${t.e}</td>
+<td>${t.p}</td><td>${t.gf}</td><td>${t.gc}</td>
+<td><b>${t.pts}</b></td></tr>`).join("")}
+</table></div>`;
+}
+
+function matchHTML(m,i,editable){
+return `<div class="match">
+<div class="team">${teams[m.a]}</div>
+<div class="score">
+${editable?`
+<input type="number" min="0" value="${m.sa??''}" placeholder="-"
+onchange="changeScore(${i},'sa',this.value)">
+:
+<strong>${m.sa??'-'}</strong>`}
+:
+<strong> - </strong>
+${editable?`
+<input type="number" min="0" value="${m.sb??''}" placeholder="-"
+onchange="changeScore(${i},'sb',this.value)">
+:
+<strong>${m.sb??'-'}</strong>`}
+</div>
+<div class="team">${teams[m.b]}</div>
+</div>`;
+}
+
+function changeScore(i,key,value){
+matches[i][key]=value===""?null:Math.max(0,Number(value));
+save();
+render();
+}
+
+function render(){
+document.getElementById("standings").innerHTML=tableHTML();
+document.getElementById("homeTable").innerHTML=tableHTML();
+
+document.getElementById("results").innerHTML=matches.map((m,i)=>
+`<div class="card"><b>Jornada ${m.round}</b>
+${matchHTML(m,i,true)}
+<button class="btn" onclick="save();render()">GUARDAR</button>
+</div>`).join("");
+
+document.getElementById("homeResults").innerHTML=
+matches.filter(m=>m.sa!==null&&m.sb!==null)
+.slice(-3).reverse().map(m=>matchHTML(m,0,false)).join("")
+||'<p class="muted">Todavía no hay resultados.</p>';
+
+let rounds=[...new Set(matches.map(m=>m.round))];
+document.getElementById("fixtures").innerHTML=rounds.map(r=>
+`<div class="card"><h3>Jornada ${r}</h3>
+${matches.map((m,i)=>m.round===r?matchHTML(m,i,false):"").join("")}
+</div>`).join("");
+
+document.getElementById("teams").innerHTML=teams.map((t,i)=>
+`<div class="card">
+<input class="team-input" value="${t.replace(/"/g,'&quot;')}"
+onchange="changeTeam(${i},this.value)">
+</div>`).join("");
+}
+
+function changeTeam(i,value){
+if(!value.trim())return;
+teams[i]=value.trim();
+save();
+render();
+}
+
+render();
+</script>
+</body>
+</html>
