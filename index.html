@@ -29,7 +29,7 @@ td,th{padding:12px 7px;text-align:center;border-bottom:1px solid #333}
 td:nth-child(2){text-align:left;font-weight:bold}
 tr:nth-child(even){background:#202020}
 input{background:#111;color:white;border:1px solid #444;border-radius:5px;padding:8px;width:55px;text-align:center}
-.team-input{width:145px;text-align:left}
+.team-input{width:100%;max-width:250px;text-align:left}
 .match{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#202020;margin:10px 0;padding:14px;border-radius:8px}
 .match .team{flex:1;font-weight:bold;font-size:13px}
 .match .team:last-child{text-align:right}
@@ -107,9 +107,17 @@ const defaultTeams=[
 "Equipo 5","Equipo 6","Equipo 7","Equipo 8"
 ];
 
-let teams=JSON.parse(localStorage.getItem("imperioTeams"))||defaultTeams;
+function load(key,fallback){
+try{
+const value=JSON.parse(localStorage.getItem(key));
+return value??fallback;
+}catch(e){
+return fallback;
+}
+}
 
-let matches=JSON.parse(localStorage.getItem("imperioMatches"))||[
+let teams=load("imperioTeams",defaultTeams);
+let matches=load("imperioMatches",[
 {round:1,a:0,b:1,sa:2,sb:1},
 {round:1,a:2,b:3,sa:1,sb:1},
 {round:1,a:4,b:5,sa:null,sb:null},
@@ -118,7 +126,7 @@ let matches=JSON.parse(localStorage.getItem("imperioMatches"))||[
 {round:2,a:1,b:3,sa:null,sb:null},
 {round:2,a:4,b:6,sa:null,sb:null},
 {round:2,a:5,b:7,sa:null,sb:null}
-];
+]);
 
 function save(){
 localStorage.setItem("imperioTeams",JSON.stringify(teams));
@@ -128,8 +136,10 @@ localStorage.setItem("imperioMatches",JSON.stringify(matches));
 function showPage(id,btn){
 document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
 document.getElementById(id).classList.add("active");
+
 document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
 btn.classList.add("active");
+
 render();
 }
 
@@ -137,30 +147,56 @@ function getStandings(){
 let data=teams.map((name,i)=>({
 name,i,pts:0,pj:0,g:0,e:0,p:0,gf:0,gc:0
 }));
+
 matches.forEach(m=>{
 if(m.sa===null||m.sb===null)return;
+
 let a=data[m.a],b=data[m.b];
+if(!a||!b)return;
+
 a.pj++;b.pj++;
 a.gf+=m.sa;a.gc+=m.sb;
 b.gf+=m.sb;b.gc+=m.sa;
-if(m.sa>m.sb){a.g++;a.pts+=3;b.p++}
-else if(m.sa<m.sb){b.g++;b.pts+=3;a.p++}
-else{a.e++;b.e++;a.pts++;b.pts++}
+
+if(m.sa>m.sb){
+a.g++;a.pts+=3;b.p++;
+}else if(m.sa<m.sb){
+b.g++;b.pts+=3;a.p++;
+}else{
+a.e++;b.e++;
+a.pts++;b.pts++;
+}
 });
-data.sort((a,b)=>b.pts-a.pts||
-(b.gf-b.gc)-(a.gf-a.gc)||b.gf-a.gf);
+
+data.sort((a,b)=>
+b.pts-a.pts||
+(b.gf-b.gc)-(a.gf-a.gc)||
+b.gf-a.gf
+);
+
 return data;
 }
 
 function tableHTML(){
 let data=getStandings();
+
 return `<div style="overflow-x:auto"><table>
-<tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>PTS</th></tr>
+<tr>
+<th>#</th><th>Equipo</th><th>PJ</th>
+<th>G</th><th>E</th><th>P</th>
+<th>GF</th><th>GC</th><th>PTS</th>
+</tr>
 ${data.map((t,i)=>`<tr>
-<td>${i+1}</td><td>${t.name}</td>
-<td>${t.pj}</td><td>${t.g}</td><td>${t.e}</td>
-<td>${t.p}</td><td>${t.gf}</td><td>${t.gc}</td>
-<td><b>${t.pts}</b></td></tr>`).join("")}
+<td>${i+1}</td>
+<td>${t.name}</td>
+<td>${t.pj}</td>
+<td>${t.g}</td>
+<td>${t.e}</td>
+<td>${t.p}</td>
+<td>${t.gf}</td>
+<td>${t.gc}</td>
+<td><b>${t.pts}</b></td>
+</tr>`).join("")}
 </table></div>`;
 }
 
@@ -168,18 +204,15 @@ function matchHTML(m,i,editable){
 return `<div class="match">
 <div class="team">${teams[m.a]}</div>
 <div class="score">
-${editable?`
-<input type="number" min="0" value="${m.sa??''}" placeholder="-"
-onchange="changeScore(${i},'sa',this.value)">
-:
-<strong>${m.sa??'-'}</strong>`}
-:
+${editable
+? `<input type="number" min="0" value="${m.sa??''}" placeholder="-"
+onchange="changeScore(${i},'sa',this.value)">`
+: `<strong>${m.sa??'-'}</strong>`}
 <strong> - </strong>
-${editable?`
-<input type="number" min="0" value="${m.sb??''}" placeholder="-"
-onchange="changeScore(${i},'sb',this.value)">
-:
-<strong>${m.sb??'-'}</strong>`}
+${editable
+? `<input type="number" min="0" value="${m.sb??''}" placeholder="-"
+onchange="changeScore(${i},'sb',this.value)">`
+: `<strong>${m.sb??'-'}</strong>`}
 </div>
 <div class="team">${teams[m.b]}</div>
 </div>`;
@@ -191,42 +224,52 @@ save();
 render();
 }
 
+function changeTeam(i,value){
+if(!value.trim()){
+render();
+return;
+}
+teams[i]=value.trim();
+save();
+render();
+}
+
 function render(){
+
 document.getElementById("standings").innerHTML=tableHTML();
 document.getElementById("homeTable").innerHTML=tableHTML();
 
 document.getElementById("results").innerHTML=matches.map((m,i)=>
-`<div class="card"><b>Jornada ${m.round}</b>
+`<div class="card">
+<b>Jornada ${m.round}</b>
 ${matchHTML(m,i,true)}
 <button class="btn" onclick="save();render()">GUARDAR</button>
 </div>`).join("");
 
 document.getElementById("homeResults").innerHTML=
 matches.filter(m=>m.sa!==null&&m.sb!==null)
-.slice(-3).reverse().map(m=>matchHTML(m,0,false)).join("")
+.slice(-3).reverse()
+.map(m=>matchHTML(m,0,false)).join("")
 ||'<p class="muted">Todavía no hay resultados.</p>';
 
 let rounds=[...new Set(matches.map(m=>m.round))];
+
 document.getElementById("fixtures").innerHTML=rounds.map(r=>
-`<div class="card"><h3>Jornada ${r}</h3>
+`<div class="card">
+<h3>Jornada ${r}</h3>
 ${matches.map((m,i)=>m.round===r?matchHTML(m,i,false):"").join("")}
 </div>`).join("");
 
 document.getElementById("teams").innerHTML=teams.map((t,i)=>
 `<div class="card">
-<input class="team-input" value="${t.replace(/"/g,'&quot;')}"
+<input class="team-input"
+value="${t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}"
 onchange="changeTeam(${i},this.value)">
 </div>`).join("");
-}
-
-function changeTeam(i,value){
-if(!value.trim())return;
-teams[i]=value.trim();
-save();
-render();
 }
 
 render();
 </script>
 </body>
 </html>
+
