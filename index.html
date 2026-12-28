@@ -1,64 +1,144 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>La Liga Imperio</title>
+<title>Mi Liga Roblox</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0f0f0f;color:white;text-align:center}
-header{background:linear-gradient(90deg,#b30000,#ffcc00);padding:25px 10px}
-header h1{font-size:32px;text-shadow:2px 2px 0 #000}
-header p{margin-top:5px;font-weight:bold}
-nav{background:#1c1c1c;padding:12px}
-nav a{color:#ffcc00;text-decoration:none;margin:0 12px;font-weight:bold}
-.container{max-width:900px;margin:auto;padding:15px}
-h2{margin:25px 0 12px;color:#ffcc00;text-align:left;border-left:5px solid #b30000;padding-left:10px}
-table{width:100%;border-collapse:collapse;background:#1c1c1c;border-radius:10px;overflow:hidden}
-th{background:#b30000;padding:10px;font-size:13px}
-td{padding:10px;border-bottom:1px solid #333;font-size:14px}
-.partido{background:#1c1c1c;margin:8px 0;padding:14px;border-radius:10px;display:flex;justify-content:space-between;align-items:center}
-.partido b{font-size:18px}
-.goleador{background:#1c1c1c;margin:8px 0;padding:12px;border-radius:10px;display:flex;justify-content:space-between}
-.btn{background:#ffcc00;color:black;padding:10px 18px;border-radius:20px;font-weight:bold;text-decoration:none;display:inline-block;margin:15px 0}
-footer{margin-top:30px;padding:20px;color:#888;font-size:13px}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#111;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#e00020;
+ padding:22px 12px;
+ text-align:center;
+ font-size:25px;
+ font-weight:bold;
+}
+nav{
+ display:flex;
+ justify-content:center;
+ background:#222;
+}
+nav button{
+ background:none;
+ color:white;
+ border:0;
+ padding:15px 12px;
+ font-size:14px;
+ font-weight:bold;
+}
+nav button:focus{
+ background:#e00020;
+}
+main{padding:15px}
+h2{
+ border-left:5px solid #e00020;
+ padding-left:10px;
+}
+table{
+ width:100%;
+ border-collapse:collapse;
+ background:#202020;
+ font-size:13px;
+}
+th{
+ background:#e00020;
+ color:white;
+ padding:10px 4px;
+}
+td{
+ padding:12px 4px;
+ text-align:center;
+ border-bottom:1px solid #383838;
+}
+td:nth-child(2){
+ text-align:left;
+ font-weight:bold;
+}
+section{display:none}
+section.active{display:block}
+.match{
+ background:#222;
+ padding:15px;
+ margin:10px 0;
+ text-align:center;
+ border-radius:7px;
+}
+footer{
+ text-align:center;
+ color:#888;
+ padding:20px;
+}
 </style>
 </head>
+
 <body>
-<header>
-<h1>👑 LA LIGA IMPERIO 👑</h1>
-<p>Temporada 1 | Roblox Futbol</p>
-</header>
+
+<header>⚽ MI LIGA ROBLOX</header>
+
 <nav>
-<a href="#tabla">Tabla</a>
-<a href="#jornadas">Jornadas</a>
-<a href="#goleadores">Goleadores</a>
+<button onclick="show('tabla')">POSICIONES</button>
+<button onclick="show('jornadas')">JORNADAS</button>
+<button onclick="show('resultados')">RESULTADOS</button>
 </nav>
-<div class="container">
-<h2 id="tabla">🏆 Tabla de Posiciones</h2>
+
+<main>
+
+<section id="tabla" class="active">
+<h2>Tabla de posiciones</h2>
 <table>
-<tr><th>POS</th><th>EQUIPO</th><th>PJ</th><th>PG</th><th>PE</th><th>PP</th><th>GF</th><th>GC</th><th>PTS</th></tr>
-<tr><td>1</td><td>Imperio FC</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td>2</td><td>Real Imperio</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td>3</td><td>Los Reyes</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td>4</td><td>Emperadores FC</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td>5</td><td>Galacticos</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
-<tr><td>6</td><td>Titanes FC</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td><b>0</b></td></tr>
+<thead>
+<tr>
+<th>#</th>
+<th>Equipo</th>
+<th>PTS</th>
+<th>PJ</th>
+<th>DG</th>
+</tr>
+</thead>
+<tbody id="tablaBody">
+<tr><td>1</td><td>Equipo 1</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>2</td><td>Equipo 2</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>3</td><td>Equipo 3</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>4</td><td>Equipo 4</td><td>0</td><td>0</td><td>0</td></tr>
+</tbody>
 </table>
-<h2 id="jornadas">⚽ Jornada 1</h2>
-<div class="partido"><span>Imperio FC</span><b>VS</b><span>Real Imperio</span></div>
-<div class="partido"><span>Los Reyes</span><b>VS</b><span>Emperadores FC</span></div>
-<div class="partido"><span>Galacticos</span><b>VS</b><span>Titanes FC</span></div>
-<h2>⚽ Jornada 2</h2>
-<div class="partido"><span>Real Imperio</span><b>VS</b><span>Los Reyes</span></div>
-<div class="partido"><span>Imperio FC</span><b>VS</b><span>Galacticos</span></div>
-<div class="partido"><span>Emperadores FC</span><b>VS</b><span>Titanes FC</span></div>
-<h2 id="goleadores">🥇 Goleadores</h2>
-<div class="goleador"><span>1. Jugador 1 - Imperio FC</span><b>0 goles</b></div>
-<div class="goleador"><span>2. Jugador 2 - Real Imperio</span><b>0 goles</b></div>
-<div class="goleador"><span>3. Jugador 3 - Los Reyes</span><b>0 goles</b></div>
-<a class="btn" href="https://discord.gg/tu-link" target="_blank">Entrar al Discord de la Liga</a>
-<footer>La Liga Imperio - Hecha en GitHub Pages</footer>
-</div>
+</section>
+
+<section id="jornadas">
+<h2>Jornadas</h2>
+<div class="match">JORNADA 1<br><br>Equipo 1 🆚 Equipo 2</div>
+<div class="match">JORNADA 1<br><br>Equipo 3 🆚 Equipo 4</div>
+<div class="match">JORNADA 2<br><br>Equipo 1 🆚 Equipo 3</div>
+<div class="match">JORNADA 2<br><br>Equipo 2 🆚 Equipo 4</div>
+</section>
+
+<section id="resultados">
+<h2>Resultados</h2>
+<div class="match">Equipo 1 — 0 : 0 — Equipo 2</div>
+<div class="match">Equipo 3 — 0 : 0 — Equipo 4</div>
+</section>
+
+</main>
+
+<footer>MI LIGA ROBLOX © 2026</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('section').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+}
+</script>
+
 </body>
 </html>
+
