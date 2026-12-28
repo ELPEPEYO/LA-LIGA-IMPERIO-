@@ -1,10 +1,11 @@
-
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>La Liga Imperio</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
@@ -15,7 +16,7 @@ header{background:#080808;border-bottom:3px solid #e32636;padding:18px;text-alig
 nav{display:flex;overflow-x:auto;background:#191919;border-bottom:1px solid #333}
 nav button{background:none;border:0;color:#aaa;padding:16px 19px;font-weight:bold;white-space:nowrap;cursor:pointer}
 nav button.active{color:white;border-bottom:3px solid #e32636}
-main{max-width:950px;margin:auto;padding:18px}
+main{max-width:1150px;margin:auto;padding:18px}
 section{display:none}
 section.active{display:block}
 h2{font-size:22px;border-left:4px solid #e32636;padding-left:12px}
@@ -23,29 +24,37 @@ h2{font-size:22px;border-left:4px solid #e32636;padding-left:12px}
 .hero{background:linear-gradient(120deg,#28090d,#171717);padding:28px 18px;border-radius:10px;text-align:center}
 .hero h1{font-size:29px;margin:5px}
 .hero p{color:#bbb}
-table{width:100%;border-collapse:collapse;font-size:13px}
+.table-wrap{width:100%;overflow-x:auto}
+table{width:100%;min-width:650px;border-collapse:collapse;font-size:13px}
 th{background:#292929;color:#e32636}
-td,th{padding:12px 7px;text-align:center;border-bottom:1px solid #333}
+td,th{padding:13px 9px;text-align:center;border-bottom:1px solid #333}
 td:nth-child(2){text-align:left;font-weight:bold}
 tr:nth-child(even){background:#202020}
 input{background:#111;color:white;border:1px solid #444;border-radius:5px;padding:8px;width:55px;text-align:center}
-.team-input{width:100%;max-width:250px;text-align:left}
+input:focus{outline:1px solid #e32636;border-color:#e32636}
+.team-input{width:100%;max-width:300px;text-align:left}
 .match{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#202020;margin:10px 0;padding:14px;border-radius:8px}
-.match .team{flex:1;font-weight:bold;font-size:13px}
+.match .team{flex:1;font-weight:bold;font-size:13px;color:white}
 .match .team:last-child{text-align:right}
 .score{display:flex;align-items:center;gap:5px}
 .btn{background:#e32636;color:white;border:0;padding:10px 15px;border-radius:5px;font-weight:bold;cursor:pointer}
+.btn:active{background:#ad1826}
 .muted{color:#999;font-size:12px}
+.team-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px}
+.round-title{margin:0 0 12px}
 footer{text-align:center;padding:25px;color:#777;font-size:12px}
+
 @media(max-width:500px){
 main{padding:12px}
 .logo{font-size:23px}
-td,th{padding:10px 4px;font-size:11px}
+td,th{padding:11px 6px;font-size:11px}
 .match{padding:10px}
 .match .team{font-size:11px}
+.hero h1{font-size:25px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -68,8 +77,10 @@ td,th{padding:10px 4px;font-size:11px}
 <h1>LA LIGA <span style="color:#e32636">IMPERIO</span></h1>
 <p>Bienvenidos a la competición.</p>
 </div>
+
 <h2>Últimos resultados</h2>
 <div id="homeResults"></div>
+
 <h2>Clasificación</h2>
 <div id="homeTable"></div>
 </section>
@@ -82,7 +93,7 @@ td,th{padding:10px 4px;font-size:11px}
 
 <section id="resultados">
 <h2>Resultados</h2>
-<p class="muted">Modificá los marcadores y presioná GUARDAR.</p>
+<p class="muted">Modificá los marcadores. Los cambios se guardan automáticamente.</p>
 <div id="results"></div>
 </section>
 
@@ -102,10 +113,40 @@ td,th{padding:10px 4px;font-size:11px}
 <footer>LA LIGA IMPERIO © 2026</footer>
 
 <script>
+
+// EQUIPOS
+
 const defaultTeams=[
-"Equipo 1","Equipo 2","Equipo 3","Equipo 4",
-"Equipo 5","Equipo 6","Equipo 7","Equipo 8"
+"BARCELONA",
+"RE:ASTRAL",
+"DOWNCHESTER UNITED",
+"ALL ECLIPSE",
+"HEREDEROS",
+"WAIFUS FC",
+"ROYAL EMPIRE",
+"SOMBRAS FC",
+"EQUIPO 9",
+"EQUIPO 10",
+"EQUIPO 11",
+"EQUIPO 12"
 ];
+
+const teamColors=[
+"#1877ff",
+"#9b59ff",
+"#e32636",
+"#142b65",
+"#d4a017",
+"#ff69b4",
+"#183c8c",
+"#777777",
+"#ffffff",
+"#ffffff",
+"#ffffff",
+"#ffffff"
+];
+
+// CARGAR DATOS
 
 function load(key,fallback){
 try{
@@ -117,78 +158,232 @@ return fallback;
 }
 
 let teams=load("imperioTeams",defaultTeams);
-let matches=load("imperioMatches",[
-{round:1,a:0,b:1,sa:2,sb:1},
-{round:1,a:2,b:3,sa:1,sb:1},
-{round:1,a:4,b:5,sa:null,sb:null},
-{round:1,a:6,b:7,sa:null,sb:null},
-{round:2,a:0,b:2,sa:null,sb:null},
-{round:2,a:1,b:3,sa:null,sb:null},
-{round:2,a:4,b:6,sa:null,sb:null},
-{round:2,a:5,b:7,sa:null,sb:null}
-]);
 
-function save(){
-localStorage.setItem("imperioTeams",JSON.stringify(teams));
-localStorage.setItem("imperioMatches",JSON.stringify(matches));
+if(!Array.isArray(teams))teams=[...defaultTeams];
+
+teams=defaultTeams.map((name,i)=>{
+let old=teams[i];
+if(!old || /^Equipo \d+$/i.test(old))return name;
+return old;
+});
+
+let matches=[];
+
+// GENERAR 20 JORNADAS
+
+function generateFixtures(){
+
+let order=Array.from({length:12},(_,i)=>i);
+let firstLeg=[];
+
+for(let round=1;round<=11;round++){
+
+for(let i=0;i<6;i++){
+
+let a=order[i];
+let b=order[11-i];
+
+if((round+i)%2===0){
+[a,b]=[b,a];
 }
 
+firstLeg.push({
+round,
+a,
+b,
+sa:null,
+sb:null
+});
+}
+
+let last=order.pop();
+order.splice(1,0,last);
+}
+
+// Segunda parte: jornadas 12 a 20
+// Se invierten los partidos de las primeras 9 jornadas.
+
+let secondLeg=firstLeg
+.filter(m=>m.round<=9)
+.map(m=>({
+round:m.round+11,
+a:m.b,
+b:m.a,
+sa:null,
+sb:null
+}));
+
+return [...firstLeg,...secondLeg];
+}
+
+// CONSERVAR MARCADORES GUARDADOS CUANDO COINCIDEN
+
+let savedMatches=load("imperioMatches",[]);
+
+matches=generateFixtures();
+
+if(Array.isArray(savedMatches)){
+savedMatches.forEach(old=>{
+let found=matches.find(m=>
+m.round===old.round &&
+m.a===old.a &&
+m.b===old.b
+);
+
+if(found){
+found.sa=old.sa??null;
+found.sb=old.sb??null;
+}
+});
+}
+
+// GUARDAR
+
+function save(){
+
+try{
+localStorage.setItem("imperioTeams",JSON.stringify(teams));
+localStorage.setItem("imperioMatches",JSON.stringify(matches));
+}catch(e){
+alert("No se pudieron guardar los cambios.");
+}
+
+}
+
+// SEGURIDAD DE TEXTO
+
+function esc(value){
+return String(value).replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+// NAVEGACIÓN
+
 function showPage(id,btn){
-document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+
+document.querySelectorAll("section").forEach(s=>{
+s.classList.remove("active");
+});
+
 document.getElementById(id).classList.add("active");
 
-document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+document.querySelectorAll("nav button").forEach(b=>{
+b.classList.remove("active");
+});
+
 btn.classList.add("active");
 
 render();
+
 }
 
+// NOMBRES CON COLORES
+
+function teamHTML(index){
+
+return `<span class="team-dot"
+style="background:${teamColors[index]}"></span>${esc(teams[index])}`;
+
+}
+
+// CLASIFICACIÓN
+
 function getStandings(){
+
 let data=teams.map((name,i)=>({
-name,i,pts:0,pj:0,g:0,e:0,p:0,gf:0,gc:0
+name,
+i,
+pts:0,
+pj:0,
+g:0,
+e:0,
+p:0,
+gf:0,
+gc:0
 }));
 
 matches.forEach(m=>{
+
 if(m.sa===null||m.sb===null)return;
 
-let a=data[m.a],b=data[m.b];
+let a=data[m.a];
+let b=data[m.b];
+
 if(!a||!b)return;
 
-a.pj++;b.pj++;
-a.gf+=m.sa;a.gc+=m.sb;
-b.gf+=m.sb;b.gc+=m.sa;
+a.pj++;
+b.pj++;
+
+a.gf+=m.sa;
+a.gc+=m.sb;
+
+b.gf+=m.sb;
+b.gc+=m.sa;
 
 if(m.sa>m.sb){
-a.g++;a.pts+=3;b.p++;
+
+a.g++;
+a.pts+=3;
+b.p++;
+
 }else if(m.sa<m.sb){
-b.g++;b.pts+=3;a.p++;
+
+b.g++;
+b.pts+=3;
+a.p++;
+
 }else{
-a.e++;b.e++;
-a.pts++;b.pts++;
+
+a.e++;
+b.e++;
+
+a.pts++;
+b.pts++;
+
 }
+
 });
 
 data.sort((a,b)=>
-b.pts-a.pts||
-(b.gf-b.gc)-(a.gf-a.gc)||
-b.gf-a.gf
+b.pts-a.pts ||
+(b.gf-b.gc)-(a.gf-a.gc) ||
+b.gf-a.gf ||
+a.name.localeCompare(b.name)
 );
 
 return data;
+
 }
 
+// TABLA
+
 function tableHTML(){
+
 let data=getStandings();
 
-return `<div style="overflow-x:auto"><table>
+return `<div class="table-wrap">
+<table>
 <tr>
-<th>#</th><th>Equipo</th><th>PJ</th>
-<th>G</th><th>E</th><th>P</th>
-<th>GF</th><th>GC</th><th>PTS</th>
+<th>#</th>
+<th>Equipo</th>
+<th>PJ</th>
+<th>G</th>
+<th>E</th>
+<th>P</th>
+<th>GF</th>
+<th>GC</th>
+<th>PTS</th>
 </tr>
-${data.map((t,i)=>`<tr>
+
+${data.map((t,i)=>`
+<tr>
 <td>${i+1}</td>
-<td>${t.name}</td>
+<td>${teamHTML(t.i)}</td>
 <td>${t.pj}</td>
 <td>${t.g}</td>
 <td>${t.e}</td>
@@ -196,80 +391,166 @@ ${data.map((t,i)=>`<tr>
 <td>${t.gf}</td>
 <td>${t.gc}</td>
 <td><b>${t.pts}</b></td>
-</tr>`).join("")}
-</table></div>`;
+</tr>
+`).join("")}
+
+</table>
+</div>`;
+
 }
+
+// PARTIDOS
 
 function matchHTML(m,i,editable){
+
 return `<div class="match">
-<div class="team">${teams[m.a]}</div>
+
+<div class="team">${teamHTML(m.a)}</div>
+
 <div class="score">
+
 ${editable
-? `<input type="number" min="0" value="${m.sa??''}" placeholder="-"
+? `<input type="number" min="0" value="${m.sa??''}"
+placeholder="-"
 onchange="changeScore(${i},'sa',this.value)">`
 : `<strong>${m.sa??'-'}</strong>`}
+
 <strong> - </strong>
+
 ${editable
-? `<input type="number" min="0" value="${m.sb??''}" placeholder="-"
+? `<input type="number" min="0" value="${m.sb??''}"
+placeholder="-"
 onchange="changeScore(${i},'sb',this.value)">`
 : `<strong>${m.sb??'-'}</strong>`}
+
 </div>
-<div class="team">${teams[m.b]}</div>
+
+<div class="team">${teamHTML(m.b)}</div>
+
 </div>`;
+
 }
+
+// EDITAR RESULTADOS
 
 function changeScore(i,key,value){
-matches[i][key]=value===""?null:Math.max(0,Number(value));
+
+matches[i][key]=value===""?null:Math.max(0,Math.floor(Number(value)));
+
 save();
 render();
+
 }
 
+// EDITAR EQUIPOS
+
 function changeTeam(i,value){
+
 if(!value.trim()){
 render();
 return;
 }
+
 teams[i]=value.trim();
+
 save();
 render();
+
 }
+
+// MOSTRAR TODO
 
 function render(){
 
 document.getElementById("standings").innerHTML=tableHTML();
+
 document.getElementById("homeTable").innerHTML=tableHTML();
 
-document.getElementById("results").innerHTML=matches.map((m,i)=>
-`<div class="card">
-<b>Jornada ${m.round}</b>
-${matchHTML(m,i,true)}
-<button class="btn" onclick="save();render()">GUARDAR</button>
-</div>`).join("");
+// RESULTADOS
 
-document.getElementById("homeResults").innerHTML=
-matches.filter(m=>m.sa!==null&&m.sb!==null)
-.slice(-3).reverse()
-.map(m=>matchHTML(m,0,false)).join("")
-||'<p class="muted">Todavía no hay resultados.</p>';
+let resultsHTML="";
 
-let rounds=[...new Set(matches.map(m=>m.round))];
+for(let r=1;r<=20;r++){
 
-document.getElementById("fixtures").innerHTML=rounds.map(r=>
-`<div class="card">
-<h3>Jornada ${r}</h3>
-${matches.map((m,i)=>m.round===r?matchHTML(m,i,false):"").join("")}
-</div>`).join("");
+let roundMatches=matches
+.map((m,i)=>({...m,index:i}))
+.filter(m=>m.round===r);
 
-document.getElementById("teams").innerHTML=teams.map((t,i)=>
-`<div class="card">
-<input class="team-input"
-value="${t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}"
-onchange="changeTeam(${i},this.value)">
-</div>`).join("");
+resultsHTML+=`
+<div class="card">
+
+<h3 class="round-title">Jornada ${r}</h3>
+
+${roundMatches.map(m=>
+matchHTML(m,m.index,true)
+).join("")}
+
+<button class="btn" onclick="save()">GUARDAR</button>
+
+</div>`;
+
 }
 
+document.getElementById("results").innerHTML=resultsHTML;
+
+// ÚLTIMOS RESULTADOS
+
+let completed=matches
+.filter(m=>m.sa!==null&&m.sb!==null)
+.slice(-3)
+.reverse();
+
+document.getElementById("homeResults").innerHTML=
+completed.map(m=>matchHTML(m,0,false)).join("")
+||'<p class="muted">Todavía no hay resultados.</p>';
+
+// JORNADAS
+
+let fixturesHTML="";
+
+for(let r=1;r<=20;r++){
+
+fixturesHTML+=`
+<div class="card">
+
+<h3 class="round-title">Jornada ${r}</h3>
+
+${matches
+.filter(m=>m.round===r)
+.map(m=>matchHTML(m,0,false))
+.join("")}
+
+</div>`;
+
+}
+
+document.getElementById("fixtures").innerHTML=fixturesHTML;
+
+// EQUIPOS
+
+document.getElementById("teams").innerHTML=
+teams.map((t,i)=>`
+<div class="card">
+
+<span class="team-dot"
+style="background:${teamColors[i]}"></span>
+
+<input class="team-input"
+value="${esc(t)}"
+onchange="changeTeam(${i},this.value)">
+
+</div>
+`).join("");
+
+}
+
+// INICIAR
+
+save();
 render();
+
 </script>
+
 </body>
 </html>
-
+```
